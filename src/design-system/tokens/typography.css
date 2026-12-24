@@ -1,0 +1,139 @@
+/**
+ * Sel3atna Admin Dashboard — Typography Tokens (CSS)
+ *
+ * 2+1 Font Architecture for Arabic RTL B2B dashboards:
+ * - Display: Readex Pro (headings, brand wordmark, KPI numbers)
+ * - Body/UI: IBM Plex Sans Arabic (menus, forms, high-density tables)
+ * - Mono:    IBM Plex Mono (LTR UUIDs, emails, phones, OTP codes, ISO dates)
+ */
+
+@theme {
+  /* ========================================
+   * Font Families
+   * ======================================== */
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* ========================================
+   * Type Scale — Sizes
+   * ======================================== */
+  --text-display-lg: 1.875rem;  /* 30px */
+  --text-heading-lg: 1.375rem;  /* 22px */
+  --text-heading-md: 1.0625rem; /* 17px */
+  --text-kpi: 2rem;             /* 32px */
+  --text-body-md: 0.9375rem;    /* 15px */
+  --text-body-sm: 0.875rem;     /* 14px */
+  --text-label-sm: 0.75rem;     /* 12px */
+  --text-mono-data: 0.8125rem;  /* 13px */
+  --text-mono-otp: 1.375rem;    /* 22px */
+
+  /* ========================================
+   * Line Heights
+   * ======================================== */
+  --leading-kpi: 1.15;
+  --leading-otp: 1.2;
+  --leading-display: 1.3;
+  --leading-heading-lg: 1.35;
+  --leading-heading-md: 1.4;
+  --leading-label: 1.45;
+  --leading-body-sm: 1.5;
+  --leading-body-md: 1.6;
+
+  /* ========================================
+   * Font Weights
+   * ======================================== */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ========================================
+   * Letter Spacing
+   * ======================================== */
+  --tracking-display: -0.015em;
+  --tracking-heading: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-otp: 0.28em;
+}
+
+/* ========================================
+ * Reusable Typography Token Classes
+ * ======================================== */
+@layer utilities {
+  .type-display-lg {
+    font-family: var(--font-display);
+    font-size: var(--text-display-lg);
+    line-height: var(--leading-display);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .type-heading-lg {
+    font-family: var(--font-display);
+    font-size: var(--text-heading-lg);
+    line-height: var(--leading-heading-lg);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .type-heading-md {
+    font-family: var(--font-display);
+    font-size: var(--text-heading-md);
+    line-height: var(--leading-heading-md);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  .type-kpi {
+    font-family: var(--font-display);
+    font-size: var(--text-kpi);
+    line-height: var(--leading-kpi);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .type-body-md {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-md);
+    line-height: var(--leading-body-md);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .type-body-sm {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .type-label-sm {
+    font-family: var(--font-sans);
+    font-size: var(--text-label-sm);
+    line-height: var(--leading-label);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .type-mono-data {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-data);
+    line-height: var(--leading-body-sm);
+    font-weight: var(--font-weight-regular);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .type-mono-otp {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-otp);
+    line-height: var(--leading-otp);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-otp);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}

@@ -1,0 +1,146 @@
+/**
+ * Sel3atna Admin Dashboard — Color Tokens (CSS)
+ *
+ * Palette from the design brief:
+ * - Primary Navy: #0F2A43
+ * - Accent Teal:  #0E7C86
+ * - Cool neutral light backgrounds (<5% saturation), light theme first.
+ */
+
+@theme {
+  /* ========================================
+   * Primitive Palette — Navy (Primary Brand)
+   * ======================================== */
+  --color-navy-50: #f0f4f8;
+  --color-navy-100: #dce5ee;
+  --color-navy-200: #b8cae0;
+  --color-navy-300: #8ba7c6;
+  --color-navy-400: #5a7fa3;
+  --color-navy-500: #33597d;
+  --color-navy-600: #1e4161;
+  --color-navy-700: #153451;
+  --color-navy-800: #0f2a43;
+  --color-navy-900: #0a1d2f;
+  --color-navy-950: #061320;
+
+  /* ========================================
+   * Primitive Palette — Teal (Accent)
+   * ======================================== */
+  --color-teal-50: #eaf6f7;
+  --color-teal-100: #cce8eb;
+  --color-teal-200: #9ad2d8;
+  --color-teal-300: #62b6bf;
+  --color-teal-400: #319aa6;
+  --color-teal-500: #0e7c86;
+  --color-teal-600: #0b666e;
+  --color-teal-700: #095057;
+  --color-teal-800: #073c41;
+  --color-teal-900: #05282c;
+
+  /* ========================================
+   * Primitive Palette — Cool Neutrals
+   * ======================================== */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f5f7fa;
+  --color-neutral-100: #eef2f6;
+  --color-neutral-150: #e5ebf1;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #5b6b7f;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f2a43;
+
+  /* ========================================
+   * Semantic — Surfaces & Backgrounds
+   * ======================================== */
+  --color-canvas: var(--color-neutral-50);
+  --color-surface: var(--color-neutral-0);
+  --color-surface-subtle: var(--color-neutral-100);
+  --color-surface-elevated: var(--color-neutral-0);
+  --color-sidebar: var(--color-navy-800);
+  --color-sidebar-hover: var(--color-navy-700);
+  --color-sidebar-active: var(--color-navy-600);
+
+  /* ========================================
+   * Semantic — Borders
+   * ======================================== */
+  --color-border-subtle: #edf1f5;
+  --color-border-default: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-border-focus: var(--color-teal-500);
+  --color-border-input: #7c8b9f; /* 3:1+ against white for form controls */
+
+  /* ========================================
+   * Semantic — Text (Ink)
+   * ======================================== */
+  --color-ink-primary: var(--color-navy-800);
+  --color-ink-secondary: var(--color-neutral-600);
+  --color-ink-muted: var(--color-neutral-500);
+  --color-ink-disabled: var(--color-neutral-400);
+  --color-ink-inverse: var(--color-neutral-0);
+  --color-ink-inverse-muted: var(--color-navy-200);
+
+  /* ========================================
+   * Semantic — Interactive Actions
+   * ======================================== */
+  --color-action-primary: var(--color-navy-800);
+  --color-action-primary-hover: var(--color-navy-700);
+  --color-action-primary-pressed: var(--color-navy-900);
+
+  --color-action-accent: var(--color-teal-500);
+  --color-action-accent-hover: var(--color-teal-600);
+  --color-action-accent-pressed: var(--color-teal-700);
+
+  --color-action-danger: #b91c1c;
+  --color-action-danger-hover: #991b1b;
+
+  /* ========================================
+   * Semantic — Status Tokens (API-aligned)
+   * ======================================== */
+  /* ACTIVE */
+  --color-status-success-text: #15803d;
+  --color-status-success-solid: #16a34a;
+  --color-status-success-bg: #ecfdf3;
+  --color-status-success-border: #bbf7d0;
+
+  /* PENDING */
+  --color-status-warning-text: #92400e;
+  --color-status-warning-solid: #d97706;
+  --color-status-warning-bg: #fffbeb;
+  --color-status-warning-border: #fde68a;
+
+  /* SUSPENDED */
+  --color-status-suspended-text: #9a3412;
+  --color-status-suspended-solid: #c2410c;
+  --color-status-suspended-bg: #fff7ed;
+  --color-status-suspended-border: #fed7aa;
+
+  /* REJECTED / 4xx Errors */
+  --color-status-danger-text: #b91c1c;
+  --color-status-danger-solid: #dc2626;
+  --color-status-danger-bg: #fef2f2;
+  --color-status-danger-border: #fecaca;
+
+  /* Inactive Categories (isActive: false) */
+  --color-status-inactive-text: #475569;
+  --color-status-inactive-solid: #64748b;
+  --color-status-inactive-bg: #f1f5f9;
+  --color-status-inactive-border: #cbd5e1;
+
+  /* Info / System Hints */
+  --color-status-info-text: var(--color-teal-600);
+  --color-status-info-solid: var(--color-teal-500);
+  --color-status-info-bg: var(--color-teal-50);
+  --color-status-info-border: var(--color-teal-200);
+
+  /* ========================================
+   * Semantic — Overlays & Focus
+   * ======================================== */
+  --color-backdrop: rgb(15 42 67 / 45%);
+  --color-focus-ring: var(--color-teal-500);
+  --color-surface-disabled: var(--color-neutral-100);
+  --color-table-hover: var(--color-neutral-50);
+}

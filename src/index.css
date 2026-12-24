@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "./design-system/tokens/index.css";
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+:root {
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer components {
+  /* Native dialog backdrop fade */
+  dialog::backdrop {
+    background-color: var(--color-backdrop);
+    opacity: 0;
+    transition:
+      opacity 240ms var(--ease-smooth),
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Sidebar drawer — slides from start edge (right in RTL) */
+  .drawer-slide-start {
+    opacity: 0;
+    transform: translateX(100%);
+    transition:
+      transform 280ms var(--ease-smooth),
+      opacity 220ms var(--ease-smooth),
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
+  }
+
+  [dir='ltr'] .drawer-slide-start {
+    transform: translateX(-100%);
+  }
+
+  .drawer-slide-start[open] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    .drawer-slide-start[open] {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+
+    [dir='ltr'] .drawer-slide-start[open] {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Details drawer — slides from end edge (left in RTL) */
+  .drawer-slide-end {
+    opacity: 0;
+    transform: translateX(-100%);
+    transition:
+      transform 280ms var(--ease-smooth),
+      opacity 220ms var(--ease-smooth),
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
+  }
+
+  [dir='ltr'] .drawer-slide-end {
+    transform: translateX(100%);
+  }
+
+  .drawer-slide-end[open] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    .drawer-slide-end[open] {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+
+    [dir='ltr'] .drawer-slide-end[open] {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Centered dialog — subtle lift, scale, and fade */
+  .dialog-pop {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transition:
+      transform 220ms var(--ease-smooth),
+      opacity 180ms var(--ease-smooth),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  .dialog-pop[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    .dialog-pop[open] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+
+  /* Toast host: a popover that only positions its toasts (see toastHost.ts) */
+  .toast-host {
+    position: fixed;
+    inset: auto;
+    inset-block-end: 1.25rem;
+    inset-inline-start: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    width: calc(100vw - 2.5rem);
+    max-width: 24rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink-primary);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  /* Toast entrance */
+  .toast-enter {
+    animation: toast-enter 220ms var(--ease-smooth) both;
+  }
+
+  /* Expanded panel reveal */
+  .panel-reveal {
+    animation: panel-reveal 200ms var(--ease-smooth) both;
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
