@@ -1,6 +1,6 @@
 import { type ComponentType, type SVGProps, useEffect, useRef } from 'react';
 import { NavLink } from 'react-router';
-import type { AdminRole } from '../../types/admin';
+import type { AdminRole } from '../../types/api';
 import {
   AdminsIcon,
   CategoriesIcon,

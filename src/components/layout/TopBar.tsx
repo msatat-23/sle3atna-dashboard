@@ -1,10 +1,10 @@
-import type { CurrentAdmin } from '../../types/admin';
 import { Button, LogOutIcon, MenuIcon, StatusBadge } from '../ui';
 import { getRoleLabel } from './navigation';
+import type { AuthAdmin } from '../../types/api';
 
 export interface TopBarProps {
   title: string;
-  admin: CurrentAdmin;
+  admin: AuthAdmin;
   onOpenMobileMenu: () => void;
   onLogout: () => void;
 }

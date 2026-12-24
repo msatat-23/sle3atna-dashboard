@@ -10,15 +10,15 @@ import { NotFoundPage } from '../features/NotFoundPage';
 import { OverviewPage } from '../features/overview/OverviewPage';
 import { ShopsPage } from '../features/shops/ShopsPage';
 import { SuppliersPage } from '../features/suppliers/SuppliersPage';
-import type { AdminRole } from '../types/admin';
+import type { AdminRole } from '../types/api';
 
 // Component gallery for development; not included in the production build.
 const DesignSystemPage = import.meta.env.DEV
   ? lazy(() =>
-      import('../design-system/DesignSystemPage').then((module) => ({
-        default: module.DesignSystemPage,
-      })),
-    )
+    import('../design-system/DesignSystemPage').then((module) => ({
+      default: module.DesignSystemPage,
+    })),
+  )
   : null;
 
 export interface AppRoutesProps {

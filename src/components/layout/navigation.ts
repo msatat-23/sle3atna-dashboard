@@ -1,4 +1,4 @@
-import type { AdminRole } from '../../types/admin';
+import type { AdminRole } from '../../types/api';
 
 export type NavItemId = 'overview' | 'suppliers' | 'shops' | 'categories' | 'admins';
 
