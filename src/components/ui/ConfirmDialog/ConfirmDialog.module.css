@@ -1,0 +1,53 @@
+@layer components {
+  .layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .iconBox {
+    display: flex;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    border-radius: var(--radius-lg);
+  }
+
+  .danger {
+    border-color: var(--color-status-danger-border);
+    background-color: var(--color-status-danger-bg);
+    color: var(--color-status-danger-text);
+  }
+
+  .warning {
+    border-color: var(--color-status-warning-border);
+    background-color: var(--color-status-warning-bg);
+    color: var(--color-status-warning-text);
+  }
+
+  .primary {
+    border-color: var(--color-status-info-border);
+    background-color: var(--color-status-info-bg);
+    color: var(--color-status-info-text);
+  }
+
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  .content > :where(:not(:last-child)) {
+    margin-block-end: 0.75rem;
+  }
+
+  .description {
+    color: var(--color-ink-secondary);
+  }
+}

@@ -1,0 +1,151 @@
+@layer components {
+  /* Shared by the auth screens */
+  .screen > :where(:not(:last-child)) {
+    margin-block-end: 1.25rem;
+  }
+
+  .heading > :where(:not(:last-child)) {
+    margin-block-end: .375rem;
+  }
+
+  .title {
+    color: var(--color-ink-primary);
+  }
+
+  .description {
+    color: var(--color-ink-secondary);
+  }
+
+  .note {
+    color: var(--color-ink-muted);
+  }
+
+  .form > :where(:not(:last-child)) {
+    margin-block-end: 1rem;
+  }
+
+  .passwordGroup > :where(:not(:last-child)) {
+    margin-block-end: .5rem;
+  }
+
+  .forgotRow {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .successActions {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding-top: .25rem;
+  }
+
+  .formFooter {
+    padding-top: .25rem;
+    text-align: center;
+  }
+
+  .formFooterRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: .25rem;
+  }
+
+  .accentLink,
+  .mutedLink {
+    border-radius: var(--radius-sm);
+  }
+
+  .accentLink {
+    color: var(--color-action-accent);
+  }
+
+  .mutedLink {
+    color: var(--color-ink-secondary);
+  }
+
+  .centered {
+    text-align: center;
+  }
+
+  @media (hover: hover) {
+    .accentLink:hover {
+      text-decoration-line: underline;
+    }
+
+    .mutedLink:hover {
+      color: var(--color-ink-primary);
+    }
+  }
+
+  .accentLink:focus-visible,
+  .mutedLink:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .primaryLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+    border-width: 1px;
+    border-color: transparent;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-action-primary);
+    color: var(--color-ink-inverse);
+    transition-property: background-color, color, border-color, transform;
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  @media (hover: hover) {
+    .primaryLink:hover {
+      background-color: var(--color-action-primary-hover);
+    }
+  }
+
+  .primaryLink:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .primaryLink:active {
+    background-color: var(--color-action-primary-pressed);
+    scale: 0.98;
+  }
+
+  /* Full-page frame shown before the dashboard can render */
+  .frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2.5rem 1rem;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+  }
+
+  .frameColumn {
+    width: 100%;
+    max-width: 28rem;
+  }
+
+  .frameColumn > :where(:not(:last-child)) {
+    margin-block-end: 1.5rem;
+  }
+
+  .logoRow {
+    display: flex;
+    justify-content: center;
+  }
+
+  .logo {
+    height: 2.5rem;
+  }
+}

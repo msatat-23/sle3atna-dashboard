@@ -1,0 +1,59 @@
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .slot {
+    width: 2.75rem;
+    height: 3rem;
+    border-width: 1px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    color: var(--color-ink-primary);
+    text-align: center;
+    /* Beats the wide tracking of the global type-mono-otp class. */
+    letter-spacing: var(--tracking-normal) !important;
+    transition-property: var(--transition-colors);
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  .valid {
+    border-color: var(--color-border-input);
+  }
+
+  .invalid {
+    border-color: var(--color-status-danger-solid);
+  }
+
+  @media (hover: hover) {
+    .valid:hover {
+      border-color: var(--color-ink-muted);
+    }
+  }
+
+  .valid:focus-visible {
+    border-color: var(--color-border-focus);
+    outline-color: var(--color-focus-ring);
+  }
+
+  .invalid:focus-visible {
+    outline-color: var(--color-status-danger-solid);
+  }
+
+  .slot:disabled {
+    border-color: var(--color-border-default);
+    background-color: var(--color-surface-disabled);
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}

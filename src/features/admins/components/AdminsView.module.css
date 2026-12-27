@@ -1,0 +1,26 @@
+@layer components {
+  :where(.page > :not(:last-child)) {
+    margin-block-end: 1.5rem;
+  }
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .name {
+    color: var(--color-ink-primary);
+  }
+
+  .muted {
+    color: var(--color-ink-muted);
+  }
+
+  .noAction {
+    display: inline-block;
+  }
+}

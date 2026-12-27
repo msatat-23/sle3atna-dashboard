@@ -1,0 +1,22 @@
+@layer components {
+  .account {
+    padding: .625rem .875rem;
+    border-width: 1px;
+    border-color: var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-subtle);
+    text-align: start;
+  }
+
+  .account > :where(:not(:last-child)) {
+    margin-block-end: .125rem;
+  }
+
+  .name {
+    color: var(--color-ink-primary);
+  }
+
+  .email {
+    color: var(--color-ink-secondary);
+  }
+}

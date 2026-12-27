@@ -1,0 +1,274 @@
+@layer components {
+  :where(.page > :not(:last-child)) {
+    margin-block-end: 1.5rem;
+  }
+
+  :where(.content > :not(:last-child)) {
+    margin-block-end: .75rem;
+  }
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .smallIcon {
+    width: .875rem;
+    height: .875rem;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  .counts,
+  .hint {
+    color: var(--color-ink-muted);
+  }
+
+  .count {
+    color: var(--color-ink-primary);
+  }
+
+  .separator {
+    margin-inline: .5rem;
+  }
+
+  .toolbarActions {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+  }
+
+  .tree {
+    overflow: hidden;
+    border-width: 1px;
+    border-color: var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .roots > :where(:not(:last-child)) {
+    border-bottom-width: 1px;
+    border-color: var(--color-border-default);
+  }
+
+  .rootRow {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .875rem 1rem;
+    transition-property: var(--transition-colors);
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  @media (hover: hover) {
+    .rootRow:hover {
+      background-color: var(--color-table-hover);
+    }
+  }
+
+  .rowMain {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-width: 0;
+  }
+
+  .toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-md);
+    color: var(--color-ink-secondary);
+    cursor: pointer;
+    transition-property: var(--transition-colors);
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  @media (hover: hover) {
+    .toggle:hover {
+      background-color: var(--color-surface-subtle);
+      color: var(--color-ink-primary);
+    }
+  }
+
+  .toggle:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+  }
+
+  .chevron {
+    width: 1rem;
+    height: 1rem;
+    rotate: 0deg;
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--ease-standard);
+    transition-duration: 200ms;
+  }
+
+  .chevronOpen {
+    rotate: -90deg;
+  }
+
+  .rowLabels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .625rem;
+    min-width: 0;
+  }
+
+  .rootName,
+  .childName {
+    color: var(--color-ink-primary);
+  }
+
+  .rootActions,
+  .childActions {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .rootActions {
+    padding-inline-start: 2.5rem;
+  }
+
+  .childActions {
+    padding-inline-start: 1.25rem;
+  }
+
+  /* Scoped under .tree so it outranks the ghost Button's colors. */
+  .tree .danger,
+  .tree .danger:hover {
+    color: var(--color-status-danger-text);
+  }
+
+  .children {
+    border-top-width: 1px;
+    border-color: var(--color-border-subtle);
+    background-color: var(--color-canvas);
+  }
+
+  .children > :where(:not(:last-child)) {
+    border-bottom-width: 1px;
+    border-color: var(--color-border-subtle);
+  }
+
+  .noChildren {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding-block: .75rem;
+    padding-inline: 3rem 1rem;
+  }
+
+  .childRow {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .625rem;
+    padding-block: .75rem;
+    padding-inline: 2.5rem 1rem;
+  }
+
+  .dash {
+    flex-shrink: 0;
+    width: .75rem;
+    height: 1px;
+    background-color: var(--color-border-strong);
+  }
+
+  .skeletonRow,
+  .skeletonSubRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .skeletonRow {
+    padding: 1rem 1.25rem;
+  }
+
+  .skeletonSubRow {
+    padding-block: .75rem;
+    padding-inline: 3.5rem 1.25rem;
+    background-color: var(--color-canvas);
+  }
+
+  .skeletonMain {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  /* Scoped under .tree so they outrank the Skeleton's own size and radius. */
+  .tree .skeletonSquare {
+    flex-shrink: 0;
+    height: 1.5rem;
+    border-radius: var(--radius-md);
+  }
+
+  .tree .skeletonButton {
+    flex-shrink: 0;
+    height: 2rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .tree .skeletonSmallButton {
+    flex-shrink: 0;
+    height: 1.75rem;
+    border-radius: var(--radius-lg);
+  }
+
+  @media (width >= 40rem) {
+    .toolbar {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .rootRow {
+      padding-inline: 1.25rem;
+    }
+
+    .noChildren,
+    .childRow {
+      padding-inline: 3.5rem 1.25rem;
+    }
+
+    .childRow {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .childActions {
+      padding-inline-start: 0;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .rootRow {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .rootActions {
+      padding-inline-start: 0;
+    }
+  }
+}

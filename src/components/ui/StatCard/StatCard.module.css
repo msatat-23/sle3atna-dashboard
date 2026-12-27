@@ -1,0 +1,63 @@
+@layer components {
+  .card {
+    padding: 1.25rem;
+    border-width: 1px;
+    border-color: var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .label {
+    color: var(--color-ink-secondary);
+  }
+
+  .action {
+    flex-shrink: 0;
+  }
+
+  .body {
+    margin-top: 0.75rem;
+  }
+
+  /* Two classes so it outranks the Skeleton's own height. */
+  .body > .skeleton {
+    height: 2.25rem;
+  }
+
+  .value {
+    display: block;
+    text-align: start;
+  }
+
+  .default {
+    color: var(--color-ink-primary);
+  }
+
+  .accent {
+    color: var(--color-action-accent);
+  }
+
+  .success {
+    color: var(--color-status-success-text);
+  }
+
+  .warning {
+    color: var(--color-status-warning-text);
+  }
+
+  .danger {
+    color: var(--color-status-danger-text);
+  }
+
+  .description {
+    margin-top: 0.5rem;
+    color: var(--color-ink-muted);
+  }
+}

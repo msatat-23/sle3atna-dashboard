@@ -1,0 +1,22 @@
+@layer components {
+  .summary {
+    padding: .625rem .875rem;
+    border-width: 1px;
+    border-color: var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-subtle);
+    text-align: start;
+  }
+
+  :where(.summary > :not(:last-child)) {
+    margin-block-end: .125rem;
+  }
+
+  .name {
+    color: var(--color-ink-primary);
+  }
+
+  .parent {
+    color: var(--color-ink-muted);
+  }
+}

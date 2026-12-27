@@ -1,0 +1,17 @@
+@layer components {
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--color-ink-primary);
+  }
+
+  .required,
+  .error {
+    color: var(--color-status-danger-text);
+  }
+
+  .hint {
+    color: var(--color-ink-muted);
+  }
+}

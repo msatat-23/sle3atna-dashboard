@@ -1,0 +1,13 @@
+@layer components {
+  .card {
+    overflow: hidden;
+    border-width: 1px;
+    border-color: var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .body {
+    padding: 1.5rem;
+  }
+}

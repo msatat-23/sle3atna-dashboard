@@ -1,0 +1,96 @@
+@layer components {
+  .mono {
+    display: inline-block;
+  }
+
+  .breakAll {
+    word-break: break-all;
+  }
+
+  .verification,
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .verified {
+    color: var(--color-status-success-text);
+  }
+
+  .unverified {
+    color: var(--color-status-warning-text);
+  }
+
+  .stack > :where(:not(:last-child)) {
+    margin-block-end: .125rem;
+  }
+
+  .email {
+    color: var(--color-ink-primary);
+  }
+
+  .block {
+    display: block;
+  }
+
+  .record {
+    min-width: 0;
+  }
+
+  .recordName {
+    border-radius: var(--radius-sm);
+    color: var(--color-ink-primary);
+    text-align: start;
+    cursor: pointer;
+    transition-property: var(--transition-colors);
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  @media (hover: hover) {
+    .recordName:hover {
+      color: var(--color-action-accent);
+      text-decoration-line: underline;
+    }
+  }
+
+  .recordName:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .secondary {
+    color: var(--color-ink-muted);
+  }
+
+  .separator {
+    margin-inline: .375rem;
+  }
+
+  .actions > :where(:not(:last-child)) {
+    margin-block-end: .375rem;
+  }
+
+  .actionButtons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+  }
+
+  .reason {
+    max-width: 13rem;
+    color: var(--color-status-warning-text);
+    text-align: end;
+  }
+
+  @media (width >= 80rem) {
+    .actionButtons {
+      justify-content: flex-start;
+    }
+
+    .reason {
+      text-align: start;
+    }
+  }
+}

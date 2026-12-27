@@ -1,0 +1,212 @@
+@layer components {
+  :where(.page > :not(:last-child)) {
+    margin-block-end: 1.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .cardLink {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  .cardLink:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Two classes so they outrank the StatCard's own colors. */
+  .cardLink .statCard {
+    height: 100%;
+    transition-property: var(--transition-colors);
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  .cardArrow {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-ink-muted);
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  @media (hover: hover) {
+    .cardLink:hover .statCard {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-table-hover);
+    }
+
+    .cardLink:hover .cardArrow {
+      color: var(--color-ink-primary);
+      translate: -.125rem 0;
+    }
+  }
+
+  .pending {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .ready {
+    gap: 1.25rem;
+  }
+
+  .pendingMain {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .grow {
+    flex: 1;
+  }
+
+  .fixed {
+    flex-shrink: 0;
+  }
+
+  .skeletonText {
+    flex: 1;
+    max-width: 28rem;
+  }
+
+  :where(.skeletonText > :not(:last-child)) {
+    margin-block-end: .5rem;
+  }
+
+  .skeletonLine {
+    max-width: 24rem;
+  }
+
+  .badge {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-width: 1px;
+    border-radius: var(--radius-lg);
+  }
+
+  .badgeWarning {
+    border-color: var(--color-status-warning-border);
+    background-color: var(--color-status-warning-bg);
+    color: var(--color-status-warning-text);
+  }
+
+  .badgeSuccess {
+    border-color: var(--color-status-success-border);
+    background-color: var(--color-status-success-bg);
+    color: var(--color-status-success-text);
+  }
+
+  .badgeIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .message {
+    min-width: 0;
+  }
+
+  :where(.message > :not(:last-child)) {
+    margin-block-end: .25rem;
+  }
+
+  .title {
+    color: var(--color-ink-primary);
+  }
+
+  .text {
+    color: var(--color-ink-secondary);
+  }
+
+  .action {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+    border-width: 1px;
+    border-radius: var(--radius-lg);
+    white-space: nowrap;
+    transition-property: background-color, color, border-color, transform;
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  .actionPrimary {
+    border-color: transparent;
+    background-color: var(--color-action-primary);
+    color: var(--color-ink-inverse);
+  }
+
+  .actionSecondary {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-ink-primary);
+  }
+
+  @media (hover: hover) {
+    .actionPrimary:hover {
+      background-color: var(--color-action-primary-hover);
+    }
+
+    .actionSecondary:hover {
+      background-color: var(--color-surface-subtle);
+    }
+  }
+
+  .action:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .action:active {
+    scale: 0.98;
+  }
+
+  .actionPrimary:active {
+    background-color: var(--color-action-primary-pressed);
+  }
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (width >= 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pending {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .action {
+      width: auto;
+    }
+  }
+
+  @media (width >= 80rem) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

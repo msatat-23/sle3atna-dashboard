@@ -1,0 +1,26 @@
+@layer components {
+  .logo {
+    flex-shrink: 0;
+    width: auto;
+  }
+
+  .defaultHeight {
+    height: 2rem;
+  }
+
+  .main {
+    fill: var(--color-ink-primary);
+  }
+
+  .mainInverse {
+    fill: var(--color-ink-inverse);
+  }
+
+  .accent {
+    fill: var(--color-action-accent);
+  }
+
+  .accentInverse {
+    fill: var(--color-teal-300);
+  }
+}

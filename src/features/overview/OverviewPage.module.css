@@ -1,0 +1,5 @@
+@layer components {
+  :where(.page > :not(:last-child)) {
+    margin-block-end: 1.5rem;
+  }
+}

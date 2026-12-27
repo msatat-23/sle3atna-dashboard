@@ -1,0 +1,29 @@
+@layer components {
+  :where(.form > :not(:last-child)) {
+    margin-block-end: 1rem;
+  }
+
+  .parentBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .625rem .875rem;
+    border-width: 1px;
+    border-color: var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-subtle);
+  }
+
+  .parentLabel {
+    flex-shrink: 0;
+    color: var(--color-ink-muted);
+  }
+
+  .parentName {
+    overflow: hidden;
+    color: var(--color-ink-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

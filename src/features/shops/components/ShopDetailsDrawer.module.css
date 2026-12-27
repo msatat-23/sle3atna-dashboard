@@ -1,0 +1,13 @@
+@layer components {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+  }
+
+  .recordId {
+    color: var(--color-ink-secondary);
+  }
+}

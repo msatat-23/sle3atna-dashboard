@@ -1,0 +1,41 @@
+@layer components {
+  .header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom-width: 1px;
+    border-color: var(--color-border-default);
+  }
+
+  @media (width >= 40rem) {
+    .header {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .heading {
+    min-width: 0;
+  }
+
+  .heading > :where(:not(:last-child)) {
+    margin-block-end: .25rem;
+  }
+
+  .title {
+    color: var(--color-ink-primary);
+  }
+
+  .description {
+    color: var(--color-ink-secondary);
+  }
+
+  .action {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: .75rem;
+  }
+}

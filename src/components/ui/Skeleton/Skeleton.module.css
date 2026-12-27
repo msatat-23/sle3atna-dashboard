@@ -1,0 +1,35 @@
+@layer components {
+  .skeleton {
+    display: block;
+    background-color: var(--color-surface-subtle);
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .text {
+    width: 100%;
+    height: 1rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .heading {
+    width: 12rem;
+    height: 1.75rem;
+    border-radius: var(--radius-md);
+  }
+
+  .rect {
+    width: 100%;
+    height: 6rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .lines > :where(:not(:last-child)) {
+    margin-block-end: 0.625rem;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}

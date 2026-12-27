@@ -1,0 +1,5 @@
+@layer components {
+  :where(.form > :not(:last-child)) {
+    margin-block-end: 1rem;
+  }
+}

@@ -1,0 +1,31 @@
+@layer components {
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  .reasonSlot {
+    min-width: 0;
+  }
+
+  .reason {
+    color: var(--color-status-warning-text);
+  }
+
+  .actions {
+    flex-shrink: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+  }
+
+  .recordId {
+    color: var(--color-ink-secondary);
+  }
+}

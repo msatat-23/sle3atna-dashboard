@@ -1,0 +1,195 @@
+@layer components {
+  .aside {
+    display: none;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-inline-end-width: 1px;
+    border-color: var(--color-navy-700);
+    background-color: var(--color-sidebar);
+    color: var(--color-ink-inverse);
+  }
+
+  @media (width >= 64rem) {
+    .aside {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      width: 16rem;
+    }
+  }
+
+  .header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 4rem;
+    padding-inline: 1.25rem;
+    border-bottom-width: 1px;
+    border-color: var(--color-navy-700);
+  }
+
+  .drawerHeader {
+    justify-content: space-between;
+    gap: .75rem;
+  }
+
+  .logoLink {
+    border-radius: var(--radius-md);
+    color: var(--color-ink-inverse);
+  }
+
+  .logoLink:focus-visible {
+    outline: 2px solid var(--color-teal-400);
+    outline-offset: 2px;
+  }
+
+  .nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem .75rem;
+  }
+
+  .nav > :where(:not(:last-child)) {
+    margin-block-end: .25rem;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .625rem .875rem;
+    border-radius: var(--radius-lg);
+    color: var(--color-ink-inverse-muted);
+    white-space: nowrap;
+    transition-property: var(--transition-colors);
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      background-color: var(--color-sidebar-hover);
+      color: var(--color-ink-inverse);
+    }
+  }
+
+  .link:focus-visible {
+    outline: 2px solid var(--color-teal-400);
+    outline-offset: 2px;
+  }
+
+  .link.linkActive {
+    background-color: var(--color-sidebar-active);
+    color: var(--color-ink-inverse);
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-ink-inverse-muted);
+  }
+
+  .iconActive {
+    color: var(--color-teal-300);
+  }
+
+  .footer {
+    flex-shrink: 0;
+    padding: 1rem 1.25rem;
+    border-top-width: 1px;
+    border-color: var(--color-navy-700);
+  }
+
+  .footerText {
+    color: var(--color-ink-inverse-muted);
+  }
+
+  /* Mobile drawer: slides from the start edge (right in RTL) */
+  .drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 18rem;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    margin-inline-end: auto;
+    padding: 0;
+    border-width: 0;
+    border-inline-end-width: 1px;
+    border-color: var(--color-navy-700);
+    background-color: var(--color-sidebar);
+    color: var(--color-ink-inverse);
+  }
+
+  .drawer {
+    opacity: 0;
+    transform: translateX(100%);
+    transition:
+      transform 280ms var(--ease-smooth),
+      opacity 220ms var(--ease-smooth),
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
+  }
+
+  :global([dir='ltr']) .drawer {
+    transform: translateX(-100%);
+  }
+
+  .drawer[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    .drawer[open] {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+
+    :global([dir='ltr']) .drawer[open] {
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .drawer:not([open]) {
+      display: none;
+    }
+  }
+
+  .close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-lg);
+    color: var(--color-ink-inverse-muted);
+    cursor: pointer;
+    transition-property: var(--transition-colors);
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-fast);
+  }
+
+  @media (hover: hover) {
+    .close:hover {
+      background-color: var(--color-sidebar-hover);
+      color: var(--color-ink-inverse);
+    }
+  }
+
+  .close:focus-visible {
+    outline: 2px solid var(--color-teal-400);
+  }
+
+  .closeIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
